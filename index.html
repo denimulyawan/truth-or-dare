@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>🎲 Truth or Dare</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="container">
+
+        <!-- JUDUL -->
+        <h1>🎲 TRUTH <span style="color:#f97316;">or</span> DARE</h1>
+
+        <!-- ATURAN MAIN (gaya kertas/buku) - HILANG SAAT GAME START -->
+        <div id="rulesSection" class="rules-paper">
+            <div class="rules-inner">
+                <h2>📖 Aturan Main</h2>
+                <ul>
+                    <li>Pemain duduk <strong>melingkar</strong>.</li>
+                    <li>Masukkan nama pemain <strong>sesuai urutan lingkaran</strong> (misal searah jarum jam).</li>
+                    <li>Pemain pertama ditentukan secara <strong>acak (spin)</strong>.</li>
+                    <li>Giliran akan berjalan sesuai urutan yang sudah dimasukkan.</li>
+                    <li>Klik <strong>TRUTH</strong> untuk pertanyaan jujur.</li>
+                    <li>Klik <strong>DARE</strong> untuk tantangan seru.</li>
+                    <li>
+                        ⏭️ <strong>Skip:</strong> Setiap pemain boleh <strong>skip maksimal 5 kali</strong>
+                        dalam satu sesi permainan.
+                    </li>
+                    <li>
+                        🏋️ <strong>Hukuman Skip:</strong> Setiap kali skip, pemain <strong>WAJIB</strong>
+                        menerima hukuman dari peserta lain (push up, dll.)!
+                    </li>
+                    <li>Setelah selesai, klik <strong>LANJUT</strong> untuk pindah ke pemain berikutnya.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- DAFTAR PEMAIN -->
+        <div id="playerSection" class="player-section">
+            <h2>📝 Masukkan Nama Pemain (Sesuai Urutan Lingkaran)</h2>
+            <div class="input-group">
+                <input type="text" id="playerName" placeholder="Nama pemain..." />
+                <button id="addPlayerBtn">➕ Tambah</button>
+            </div>
+            <div id="playerList" class="player-list"></div>
+            <p id="playerCount" class="player-count">Jumlah pemain: 0 (minimal 2)</p>
+        </div>
+
+        <!-- SPIN -->
+        <button id="spinBtn" class="btn-spin" disabled>🎰 SPIN UNTUK GILIRAN PERTAMA</button>
+
+        <!-- HASIL SPIN -->
+        <div id="spinResult" class="spin-result" style="display:none;">
+            🎯 <span id="firstPlayer"></span> mulai duluan!
+        </div>
+
+        <!-- AREA GAME -->
+        <div id="gameArea" style="display:none;">
+
+            <!-- Header Game: Giliran + Skip + Tombol Aturan -->
+            <div class="game-header">
+                <div class="turn-indicator">🟣 Giliran: <span id="currentTurn"></span></div>
+                <div class="skip-counter">
+                    ⏭️ Skip tersisa: <span id="skipRemain">5</span> / 5
+                </div>
+                <button id="rulesToggleBtn" class="btn-rules">📖 Aturan</button>
+            </div>
+
+            <!-- TOMBOL TRUTH, DARE, SKIP -->
+            <div class="action-buttons">
+                <button id="truthBtn" class="btn-truth">✅ TRUTH</button>
+                <button id="dareBtn" class="btn-dare">🔥 DARE</button>
+                <button id="skipBtn" class="btn-skip">⏭️ SKIP</button>
+            </div>
+
+            <!-- KARTU PERTANYAAN -->
+            <div class="card">
+                <p id="questionDisplay" class="placeholder">Klik TRUTH atau DARE untuk mulai...</p>
+            </div>
+
+            <!-- TOMBOL LANJUT -->
+            <button id="nextBtn" class="btn-next">👉 LANJUT KE PEMAIN BERIKUTNYA</button>
+
+            <!-- TOMBOL SESI BARU -->
+            <button id="resetGameBtn" class="btn-reset">🔄 Sesi Baru</button>
+        </div>
+
+        <!-- MUSIC CONTROL -->
+        <div class="music-control">
+            <button id="musicToggleBtn">🔊 Musik ON</button>
+        </div>
+
+    </div>
+
+    <!-- ===== MODAL POP-UP ATURAN ===== -->
+    <div id="rulesModal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <span id="closeModalBtn" class="modal-close">&times;</span>
+            <div class="rules-paper" style="margin-bottom:0;">
+                <div class="rules-inner">
+                    <h2>📖 Aturan Main</h2>
+                    <ul>
+                        <li>Pemain duduk <strong>melingkar</strong>.</li>
+                        <li>Masukkan nama pemain <strong>sesuai urutan lingkaran</strong> (misal searah jarum jam).</li>
+                        <li>Pemain pertama ditentukan secara <strong>acak (spin)</strong>.</li>
+                        <li>Giliran akan berjalan sesuai urutan yang sudah dimasukkan.</li>
+                        <li>Klik <strong>TRUTH</strong> untuk pertanyaan jujur.</li>
+                        <li>Klik <strong>DARE</strong> untuk tantangan seru.</li>
+                        <li>
+                            ⏭️ <strong>Skip:</strong> Setiap pemain boleh <strong>skip maksimal 5 kali</strong>
+                            dalam satu sesi permainan.
+                        </li>
+                        <li>
+                            🏋️ <strong>Hukuman Skip:</strong> Setiap kali skip, pemain <strong>WAJIB</strong>
+                            menerima hukuman dari peserta lain (push up, dll.)!
+                        </li>
+                        <li>Setelah selesai, klik <strong>LANJUT</strong> untuk pindah ke pemain berikutnya.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <audio id="bgMusic" loop>
+        <source src="music/background.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
